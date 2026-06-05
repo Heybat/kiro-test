@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Event Fully Booked</title>
+</head>
+
+<body style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#333;">
+    <h1 style="color:#dc2626;">Event Fully Booked</h1>
+    <p>The event <strong>{{eventName}}</strong> has reached its seat capacity.</p>
+    <table style="width:100%;border-collapse:collapse;margin:20px 0;">
+        <tr style="background:#f3f4f6;">
+            <td style="padding:10px;font-weight:bold;">Event</td>
+            <td style="padding:10px;">{{eventName}}</td>
+        </tr>
+        <tr>
+            <td style="padding:10px;font-weight:bold;">Date</td>
+            <td style="padding:10px;">{{eventDate}}</td>
+        </tr>
+        <tr style="background:#f3f4f6;">
+            <td style="padding:10px;font-weight:bold;">Total Registrations</td>
+            <td style="padding:10px;">{{totalRegistrations}}</td>
+        </tr>
+    </table>
+    <p>Consider opening additional capacity or creating a follow-up session.</p>
+</body>
+
+</html>

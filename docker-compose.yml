@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - JWT_SECRET=change-this-to-a-secure-random-string-at-least-32-chars
+      - JWT_EXPIRES_IN=24h
+      - DB_PATH=/app/data/database.sqlite
+      - SMTP_HOST=mailhog
+      - SMTP_PORT=1025
+      - SMTP_SECURE=false
+      - SMTP_USER=test
+      - SMTP_PASS=test
+      - SMTP_FROM=events@localhost.dev
+      - ADMIN_NOTIFICATION_EMAIL=admin@localhost.dev
+      - CORS_ORIGIN=http://localhost:5173
+      - LOG_LEVEL=info
+    volumes:
+      - backend-data:/app/data
+    depends_on:
+      - mailhog
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  backend-data:

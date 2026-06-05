@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment files
+.env
+!.env.example
+
+# Database files
+*.sqlite
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE (keep .kiro)
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
